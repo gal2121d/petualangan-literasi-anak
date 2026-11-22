@@ -4,7 +4,6 @@
 // ==================================================
 // BAGIAN 1: IMPORT
 // ==================================================
-import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -19,36 +18,29 @@ import Footer from "@/components/Footer";
 export default function Home() {
 
   // ==================================================
-  // BAGIAN 3A: SUARA OTOMATIS OWI
+  // BAGIAN 3A: SUARA OWI SAAT TOMBOL DIKLIK
   // ==================================================
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (
-        typeof window === "undefined" ||
-        !("speechSynthesis" in window)
-      ) {
-        return;
-      }
+  function putarSuaraOwi() {
+    if (
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window)
+    ) {
+      return;
+    }
 
-      window.speechSynthesis.cancel();
+    window.speechSynthesis.cancel();
 
-      const utterance = new SpeechSynthesisUtterance(
-        "Hai teman-teman! Ikuti petualangan seru bersama Owi dan temukan cara mencari buku kesukaanmu di perpustakaan."
-      );
+    const utterance = new SpeechSynthesisUtterance(
+      "Pilih jalur pembelajaran sesuai usia dan mulai petualangan!"
+    );
 
-      utterance.lang = "id-ID";
-      utterance.rate = 1.04;
-      utterance.pitch = 1.2;
-      utterance.volume = 1;
+    utterance.lang = "id-ID";
+    utterance.rate = 1.04;
+    utterance.pitch = 1.2;
+    utterance.volume = 1;
 
-      window.speechSynthesis.speak(utterance);
-    }, 700);
-
-    return () => {
-      clearTimeout(timer);
-      window.speechSynthesis.cancel();
-    };
-  }, []);
+    window.speechSynthesis.speak(utterance);
+  }
 
   return (
     // ==================================================
@@ -91,6 +83,7 @@ export default function Home() {
           {/* BAGIAN 6B: TOMBOL MULAI PETUALANGAN */}
           <a
             href="#pilih-usia"
+            onClick={putarSuaraOwi}
             className="mt-8 inline-block rounded-2xl bg-[#F5B942] px-8 py-4 font-extrabold text-[#60451C] shadow-lg shadow-yellow-200 transition hover:-translate-y-1 hover:bg-[#F8C95E]"
           >
             Mulai Petualangan →
@@ -140,8 +133,8 @@ export default function Home() {
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl leading-7 text-gray-500">
-            Setiap anak punya cara belajar yang berbeda.
-            Pilih jalur pembelajaran sesuai usiamu dan mulai petualangan!
+
+            Pilih jalur pembelajaran sesuai usia dan mulai petualangan!😃
           </p>
         </div>
 

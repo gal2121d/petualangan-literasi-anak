@@ -67,9 +67,10 @@ export default function CariKataKunci() {
 
         <p className="mt-5 text-lg leading-8 text-gray-600">
           Setelah menentukan topik, sekarang kita belajar mencari kata kunci.
-          Kata kunci adalah kata penting yang membantu kita menemukan
-          informasi yang dibutuhkan.
+
         </p>
+        <p> Kata kunci adalah kata penting yang membantu kita menemukan
+          informasi yang dibutuhkan.</p>
 
         {/* TOMBOL BACA PENJELASAN */}
         <div className="mt-5">
@@ -155,7 +156,7 @@ export default function CariKataKunci() {
       type="button"
       onClick={() =>
         bacaTeks(
-          "Yuk, dengarkan tips memilih kata kunci! Pertama, pilih kata yang sesuai dengan hal yang ingin kamu cari. Kedua, gunakan kata yang pendek dan mudah dimengerti. Ketiga, kalau hasilnya terlalu banyak, coba gunakan kata yang lebih jelas. Keempat, coba kata lain jika belum menemukan informasi yang kamu cari."
+          "Yuk dengarkan tips memilih kata kunci! Pertama, pilih kata yang sesuai dengan hal yang ingin kamu cari. Kedua, gunakan kata yang pendek dan mudah dimengerti. Ketiga, kalau hasilnya terlalu banyak, coba gunakan kata yang lebih jelas. Keempat, coba kata lain jika belum menemukan informasi yang kamu cari."
         )
       }
       className="rounded-full bg-[#F5B942] px-5 py-2 text-sm font-extrabold text-[#60451C] shadow-sm transition hover:bg-[#F8C95E]"

@@ -27,7 +27,7 @@ useEffect(() => {
     window.speechSynthesis.cancel();
 
     const text = `
-      Haii teman-teman! Selamat datang di perpustakaan!
+      Haii teman-teman!
 
       Perpustakaan adalah tempat untuk membaca, belajar,
       mencari informasi, dan meminjam buku.
@@ -90,7 +90,7 @@ useEffect(() => {
         </h1>
 
         <p className="mt-5 text-lg leading-8 text-gray-600">
-          Hai, teman-teman! Perpustakaan adalah tempat untuk membaca,
+          Hai teman-teman! Perpustakaan adalah tempat untuk membaca,
           belajar, mencari informasi, dan meminjam buku. Di sini,
           kamu bisa menemukan banyak pengetahuan dan cerita menarik.
         </p>

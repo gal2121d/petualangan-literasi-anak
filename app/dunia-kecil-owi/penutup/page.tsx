@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import NavbarBalita from "@/components/NavbarBalita";
 import Footer from "@/components/Footer";
 import NavigasiBalita from "@/components/NavigasiBalita";
@@ -9,8 +9,30 @@ import NavigasiBalita from "@/components/NavigasiBalita";
 export default function PenutupOwi() {
   const [speechMessage, setSpeechMessage] = useState("");
 
+  // MENYIMPAN AUDIO OWI
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // MENGHENTIKAN AUDIO SAAT MENINGGALKAN HALAMAN
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
   function playAudio() {
+    // HENTIKAN AUDIO SEBELUM MEMUTAR ULANG
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+
     const audio = new Audio("/audio/hebat.wav");
+
+    audioRef.current = audio;
 
     audio.play()
       .then(() => {
@@ -132,7 +154,6 @@ export default function PenutupOwi() {
     </ul>
   </div>
 </section>
-
 
       <NavigasiBalita previousHref="/dunia-kecil-owi/permainan" />
       <Footer />

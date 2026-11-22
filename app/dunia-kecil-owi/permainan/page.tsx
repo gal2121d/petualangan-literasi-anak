@@ -17,8 +17,9 @@ export default function PermainanOwi() {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "id-ID";
-    utterance.rate = 1;
-    utterance.pitch = 1.4;
+    utterance.rate = 1.04;
+    utterance.pitch = 1.2;
+    utterance.volume = 1;
     window.speechSynthesis.speak(utterance);
     setSpeechMessage("Owi sedang berbicara. Yuk, dengarkan!");
   }

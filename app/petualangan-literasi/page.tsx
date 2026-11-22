@@ -66,6 +66,40 @@ const missions = [
 // BAGIAN 3: KOMPONEN UTAMA HALAMAN PETUALANGAN LITERASI
 // ==================================================
 export default function PetualanganLiterasi() {
+
+  // ==================================================
+  // BAGIAN 3A: SUARA OWI SAAT TOMBOL LIHAT MISI DIKLIK
+  // ==================================================
+  function putarSuaraOwi() {
+    if (
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window)
+    ) {
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const teksMisi = [
+      "Pilih Misi Seru kamu yaa adik adik!",
+      "Misi pertama, Kenali Perpustakaan.",
+      "Misi kedua, Tentukan Topik.",
+      "Misi ketiga, Cari Kata Kunci.",
+      "Misi keempat, Gunakan Katalog.",
+      "Misi kelima, Temukan Buku.",
+      "Misi keenam, Permainan dan Kuis.",
+    ].join(" ");
+
+    const utterance = new SpeechSynthesisUtterance(teksMisi);
+
+    utterance.lang = "id-ID";
+    utterance.rate = 1.04;
+    utterance.pitch = 1.2;
+    utterance.volume = 1;
+
+    window.speechSynthesis.speak(utterance);
+  }
+
   return (
     // ==================================================
     // BAGIAN 4: PEMBUNGKUS UTAMA WEBSITE
@@ -108,6 +142,7 @@ export default function PetualanganLiterasi() {
           {/* BAGIAN 6B: TOMBOL LIHAT MISI */}
           <a
             href="#misi"
+            onClick={putarSuaraOwi}
             className="mt-8 inline-block rounded-2xl bg-[#F5B942] px-8 py-4 font-extrabold text-[#60451C] shadow-lg shadow-yellow-200 transition hover:-translate-y-1 hover:bg-[#F8C95E]"
           >
             Lihat Misi Yuk! →
@@ -174,15 +209,17 @@ export default function PetualanganLiterasi() {
           ))}
         </div>
       </section>
-        {/* TOMBOL KEMBALI KE BERANDA UTAMA */}
-        <div className="mx-auto max-w-5xl px-6 pb-10 text-center">
-          <a
-            href="/"
-            className="inline-block rounded-2xl border-2 border-[#F5B942] bg-white px-7 py-3 font-extrabold text-[#60451C] shadow-sm transition hover:-translate-y-1 hover:bg-[#FFF0C9]"
-          >
-            🏠 Kembali ke Beranda Utama
-          </a>
-        </div>
+
+      {/* TOMBOL KEMBALI KE BERANDA UTAMA */}
+      <div className="mx-auto max-w-5xl px-6 pb-10 text-center">
+        <a
+          href="/"
+          className="inline-block rounded-2xl border-2 border-[#F5B942] bg-white px-7 py-3 font-extrabold text-[#60451C] shadow-sm transition hover:-translate-y-1 hover:bg-[#FFF0C9]"
+        >
+          🏠 Kembali ke Beranda Utama
+        </a>
+      </div>
+
       {/* ==================================================
           BAGIAN 8: FOOTER
           ================================================== */}
