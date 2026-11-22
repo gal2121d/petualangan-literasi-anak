@@ -1,9 +1,13 @@
 
- // ==================================================
+"use client";
+
+// ==================================================
 // BAGIAN 1: IMPORT
 // ==================================================
+import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+
 // ==================================================
 // BAGIAN 2: DATA MISI PEMBELAJARAN
 // ==================================================
@@ -13,6 +17,39 @@ import Footer from "@/components/Footer";
 // BAGIAN 3: KOMPONEN UTAMA HALAMAN BERANDA
 // ==================================================
 export default function Home() {
+
+  // ==================================================
+  // BAGIAN 3A: SUARA OTOMATIS OWI
+  // ==================================================
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (
+        typeof window === "undefined" ||
+        !("speechSynthesis" in window)
+      ) {
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(
+        "Hai teman-teman! Ikuti petualangan seru bersama Owi dan temukan cara mencari buku kesukaanmu di perpustakaan."
+      );
+
+      utterance.lang = "id-ID";
+      utterance.rate = 1.04;
+      utterance.pitch = 1.2;
+      utterance.volume = 1;
+
+      window.speechSynthesis.speak(utterance);
+    }, 700);
+
+    return () => {
+      clearTimeout(timer);
+      window.speechSynthesis.cancel();
+    };
+  }, []);
+
   return (
     // ==================================================
     // BAGIAN 4: PEMBUNGKUS UTAMA WEBSITE
@@ -80,7 +117,9 @@ export default function Home() {
             </div>
           </div>
         </div>
+
       </section>
+
 
       {/* ==================================================
           BAGIAN 7: PILIH JALUR PEMBELAJARAN BERDASARKAN USIA

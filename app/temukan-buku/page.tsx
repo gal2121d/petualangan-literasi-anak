@@ -4,7 +4,7 @@
 // ==================================================
 // BAGIAN 1: IMPORT
 // ==================================================
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -21,6 +21,9 @@ export default function TemukanBuku() {
   // ==================================================
   const [langkahTerbuka, setLangkahTerbuka] = useState(0);
   const [tampilPopup, setTampilPopup] = useState(false);
+  const [tampilPesanBerhasil, setTampilPesanBerhasil] = useState(false);
+
+  const timerPopupRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ==================================================
   // BAGIAN 2B: FUNGSI SUARA OTOMATIS OWI
@@ -105,18 +108,28 @@ export default function TemukanBuku() {
     }
 
     // KHUSUS LANGKAH 4
-    // Popup muncul 4 detik setelah diklik,
-    // tanpa menunggu suara Owi selesai
+    // Popup muncul 11 detik setelah diklik
     if (index === 3) {
-  setTimeout(() => {
-    setTampilPopup(true);
+      timerPopupRef.current = setTimeout(() => {
+        setTampilPopup(true);
 
-    bacaTeks(
-      "Siap Bermain Kuis?"
-    );
-  }, 11000);
-}
+        bacaTeks("Siap Bermain Kuis?");
+      }, 10000);
+    }
   }
+
+  // ==================================================
+  // BAGIAN 2E: MEMBERSIHKAN TIMER DAN SUARA
+  // ==================================================
+  useEffect(() => {
+    return () => {
+      if (timerPopupRef.current) {
+        clearTimeout(timerPopupRef.current);
+      }
+
+      window.speechSynthesis.cancel();
+    };
+  }, []);
 
   return (
     <main className="min-h-screen bg-[#FFFDF5] text-[#34445B]">
@@ -246,7 +259,7 @@ export default function TemukanBuku() {
         </div>
 
         {/* BAGIAN 2D: PESAN PENYELESAIAN MISI */}
-        {langkahTerbuka === 4 && (
+        {langkahTerbuka === 4 && tampilPesanBerhasil && (
           <div className="animate-[fadeIn_0.5s_ease-out] rounded-3xl bg-[#FFF0C9] p-5 sm:p-6">
             <h2 className="text-xl font-black text-[#354B68]">
               🌟 Misi Berhasil!
@@ -277,8 +290,6 @@ export default function TemukanBuku() {
           >
             ← Misi Sebelumnya
           </Link>
-
-
         </div>
 
       </section>
@@ -302,7 +313,10 @@ export default function TemukanBuku() {
             <div className="mt-5 flex flex-col gap-3">
               <button
                 type="button"
-                onClick={() => router.push("/permainan")}
+                onClick={() => {
+                  window.speechSynthesis.cancel();
+                  router.push("/permainan");
+                }}
                 className="rounded-2xl bg-[#F5B942] px-5 py-3 text-sm font-extrabold text-[#60451C] shadow-sm transition hover:bg-[#F8C95E]"
               >
                 🎮 Oke, Ayo Bermain!
@@ -310,7 +324,11 @@ export default function TemukanBuku() {
 
               <button
                 type="button"
-                onClick={() => setTampilPopup(false)}
+                onClick={() => {
+                  window.speechSynthesis.cancel();
+                  setTampilPopup(false);
+                  setTampilPesanBerhasil(true);
+                }}
                 className="rounded-2xl border-2 border-[#354B68] px-5 py-3 text-sm font-bold text-[#354B68] transition hover:bg-[#EEF2F7]"
               >
                 Belum, Nanti Dulu
