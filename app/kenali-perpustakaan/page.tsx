@@ -7,26 +7,69 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 
 // ==================================================
 // BAGIAN 2: KOMPONEN HALAMAN
 // ==================================================
 export default function KenaliPerpustakaan() {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<SpeechSynthesisUtterance | null>(null);
+
+useEffect(() => {
+  return () => {
+    window.speechSynthesis.cancel();
+    audioRef.current = null;
+  };
+}, []);
 
   function playAudio() {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
+    // Menghentikan suara sebelumnya jika tombol diklik kembali
+    window.speechSynthesis.cancel();
 
-    const audio = new Audio("/audio/sd-misi1.wav");
-    audioRef.current = audio;
+    const text = `
+      Haii teman-teman! Selamat datang di perpustakaan!
 
-    audio.play().catch(() => {
-      alert("Audio belum bisa diputar. Periksa kembali file suara Owi.");
-    });
+      Perpustakaan adalah tempat untuk membaca, belajar,
+      mencari informasi, dan meminjam buku.
+      Di sini, kamu bisa menemukan banyak pengetahuan
+      dan cerita menarik.
+
+      Pertama, tempat membaca.
+      Kamu bisa membaca buku cerita, pengetahuan,
+      dan buku pelajaran.
+
+      Kedua, tempat mencari informasi.
+      Kamu bisa mencari jawaban dari berbagai pertanyaan
+      melalui buku.
+
+      Ketiga, tempat belajar bersama.
+      Kamu dapat belajar dan berdiskusi dengan teman.
+
+      Keempat, tempat menambah pengetahuan.
+      Setiap buku memiliki informasi baru
+      yang bisa kamu pelajari.
+
+      Tahukah kamu?
+      Perpustakaan tidak hanya menyediakan buku.
+      Beberapa perpustakaan juga menyediakan komputer,
+      internet, kegiatan membaca bersama,
+      dan berbagai kegiatan untuk anak-anak.
+
+      Wah, ternyata banyak sekali hal menarik
+      yang bisa kita lakukan di perpustakaan!
+      Yuk, semangat membaca!
+    `;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+   utterance.lang = "id-ID";
+    utterance.rate = 1.04;
+    utterance.pitch = 1.2;
+    utterance.volume = 1;
+
+    audioRef.current = utterance;
+
+    window.speechSynthesis.speak(utterance);
   }
 
   return (

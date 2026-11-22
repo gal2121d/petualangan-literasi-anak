@@ -25,7 +25,7 @@ const libraryActivities = [
     icon: "📖",
     title: "Memilih Buku",
     desc: "Pilih buku cerita yang ingin dibaca bersama.",
-    audio: "memilih-buku.wav",
+    audio: "pilih-buku.wav",
     color: "#FFF0CC",
   },
   {

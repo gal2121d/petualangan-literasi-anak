@@ -29,7 +29,7 @@ export default function GunakanKatalog() {
 
     const suara = new SpeechSynthesisUtterance(teks);
     suara.lang = "id-ID";
-    suara.rate = 0.95;
+    suara.rate = 1.04;
     suara.pitch = 1.2;
     suara.volume = 1;
 
@@ -65,7 +65,7 @@ export default function GunakanKatalog() {
             type="button"
             onClick={() =>
               bacaTeks(
-                "Halo teman-teman! Yuk, belajar menggunakan katalog! Katalog perpustakaan adalah daftar informasi tentang koleksi perpustakaan. Melalui katalog, kita bisa mencari judul buku, nama penulis, dan informasi lainnya."
+                "Yuk belajar menggunakan katalog! Katalog perpustakaan adalah daftar informasi tentang koleksi perpustakaan. Melalui katalog, kita bisa mencari judul buku, nama penulis, dan informasi lainnya."
               )
             }
             className="rounded-2xl bg-[#F5B942] px-5 py-3 text-sm font-extrabold text-[#60451C] shadow-sm transition hover:-translate-y-1 hover:bg-[#F8C95E]"
@@ -168,7 +168,7 @@ export default function GunakanKatalog() {
       type="button"
       onClick={() =>
         bacaTeks(
-          "Yuk, ikuti lima langkah menggunakan katalog! Pertama, buka katalog perpustakaan atau OPAC. Kedua, pilih jenis pencarian, misalnya judul atau subjek. Ketiga, masukkan kata kunci yang sudah dipilih. Keempat, tekan tombol cari. Kelima, periksa hasil pencarian dan catat lokasi buku."
+          "Yuk ikuti lima langkah menggunakan katalog! Pertama, buka katalog perpustakaan atau OPAC. Kedua, pilih jenis pencarian, misalnya judul atau subjek. Ketiga, masukkan kata kunci yang sudah dipilih. Keempat, tekan tombol cari. Kelima, periksa hasil pencarian dan catat lokasi buku."
         )
       }
       className="rounded-full bg-[#F5B942] px-5 py-2 text-sm font-extrabold text-[#60451C] shadow-sm transition hover:bg-[#F8C95E]"

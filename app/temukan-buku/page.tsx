@@ -38,7 +38,7 @@ export default function TemukanBuku() {
 
     const suara = new SpeechSynthesisUtterance(teks);
     suara.lang = "id-ID";
-    suara.rate = 0.95;
+    suara.rate = 1.04;
     suara.pitch = 1.2;
     suara.volume = 1;
 
@@ -136,7 +136,7 @@ export default function TemukanBuku() {
         </h1>
 
         <p className="mt-5 text-lg leading-8 text-gray-600">
-          Hore! Kamu sudah belajar menggunakan katalog. Sekarang waktunya
+          Kamu sudah belajar menggunakan katalog. Sekarang waktunya
           menemukan buku yang kamu cari di perpustakaan.
         </p>
 
@@ -150,7 +150,7 @@ export default function TemukanBuku() {
             type="button"
             onClick={() =>
               bacaTeks(
-                "Hore! Kamu sudah belajar menggunakan katalog. Sekarang waktunya menemukan buku yang kamu cari di perpustakaan. Ikuti langkah di bawah ini ya!"
+                "Kamu sudah belajar menggunakan katalog. Sekarang waktunya menemukan buku yang kamu cari di perpustakaan. Ikuti langkah di bawah ini ya!"
               )
             }
             className="rounded-full bg-[#F5B942] px-5 py-2 text-sm font-extrabold text-[#60451C] shadow-sm transition hover:bg-[#F8C95E]"

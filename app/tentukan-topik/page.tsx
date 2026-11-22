@@ -4,7 +4,7 @@
 // ==================================================
 // BAGIAN 1: IMPORT
 // ==================================================
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -45,33 +45,73 @@ const topics = [
 // ==================================================
 export default function TentukanTopik() {
   const router = useRouter();
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const penjelasanRef = useRef<HTMLAudioElement | null>(null);
+  const penjelasanRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   // ==================================================
   // BAGIAN 3A: FUNGSI MEMUTAR PENJELASAN OWI
   // ==================================================
   function playPenjelasan() {
-    if (penjelasanRef.current) {
-      penjelasanRef.current.pause();
-      penjelasanRef.current.currentTime = 0;
+    // Menghentikan audio sebelumnya
+    window.speechSynthesis.cancel();
+
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
     }
 
-    const audio = new Audio("/audio/misi2.wav");
-    penjelasanRef.current = audio;
+    const text = `
+      HaiI teman-teman! Apa kabar hari ini?
 
-    audio.play().catch(() => {
-      alert("Audio belum bisa diputar. Periksa kembali file suara Owi.");
-    });
+      Wah sekarang kita sudah sampai di misi kedua!
+      Kali ini kita akan menentukan topik yang kita sukai.
+
+      Sebelum mencari buku, tentukan dahulu hal yang ingin kamu ketahui.
+
+      Yuk pilih salah satu gambar hewan yang paling menarik bagi kamu!
+
+      Ada kucing yang lucu!
+      Ada burung yang bisa terbang!
+      Ada katak yang suka melompat!
+      Dan ada sapi yang menggemaskan!
+
+      Pilih salah satu gambar hewan yang kamu sukai ya!
+
+      Misalnya, kamu ingin mengetahui tentang kucing.
+      Maka, topik yang kamu pilih adalah hewan,
+      khususnya kucing.
+
+      Nah, sudah siap memilih?
+      Yuk tentukan topik kesukaanmu!
+      Semangat teman-teman!
+    `;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+   utterance.lang = "id-ID";
+    utterance.rate = 1.04;
+    utterance.pitch = 1.2;
+    utterance.volume = 1;
+
+    penjelasanRef.current = utterance;
+
+    window.speechSynthesis.speak(utterance);
   }
 
   // ==================================================
   // BAGIAN 3B: FUNGSI MEMILIH TOPIK DAN MEMUTAR AUDIO
   // ==================================================
   function pilihTopik(fileName: string) {
+    // Menghentikan suara penjelasan Owi
+    window.speechSynthesis.cancel();
+    penjelasanRef.current = null;
+
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
+      audioRef.current = null;
     }
 
     const audio = new Audio(`/audio/${fileName}`);
@@ -85,6 +125,23 @@ export default function TentukanTopik() {
       alert("Audio belum bisa diputar. Periksa kembali file rekaman Owi.");
     });
   }
+
+  // ==================================================
+  // BAGIAN 3C: MENGHENTIKAN AUDIO SAAT KELUAR HALAMAN
+  // ==================================================
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        audioRef.current = null;
+      }
+
+      penjelasanRef.current = null;
+    };
+  }, []);
 
   return (
     <main className="min-h-screen bg-[#FFFDF5] text-[#34445B]">
@@ -183,7 +240,7 @@ export default function TentukanTopik() {
           >
             ← Misi Sebelumnya
           </Link>
-          
+
         </div>
 
       </section>

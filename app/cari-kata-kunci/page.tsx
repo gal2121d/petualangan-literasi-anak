@@ -28,7 +28,7 @@ export default function CariKataKunci() {
 
     const suara = new SpeechSynthesisUtterance(teks);
     suara.lang = "id-ID";
-    suara.rate = 0.95;
+    suara.rate = 1.04;
     suara.pitch = 1.2;
     suara.volume = 1;
 
