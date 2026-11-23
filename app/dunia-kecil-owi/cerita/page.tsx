@@ -53,7 +53,7 @@ export default function CeritaOwi() {
 
               <button
                 type="button"
-                onClick={() => playAudio("dengarkan-owi-cerita.wav")}
+                onClick={() => playAudio("dengarkan-cerita.wav")}
                 className="rounded-xl border-2 border-[#F5B942] bg-white px-5 py-2 text-sm font-bold text-[#60451C] shadow-sm transition hover:-translate-y-1"
               >
                 🔊 Dengarkan Petunjuk Owi
@@ -72,7 +72,7 @@ export default function CeritaOwi() {
 
               <button
                 type="button"
-                onClick={() => playAudio("isi-cerita.wav")}
+                onClick={() => playAudio("isi.wav")}
                 className="mt-5 w-full rounded-2xl bg-[#F5B942] px-6 py-4 font-extrabold text-[#60451C] shadow transition hover:-translate-y-1 hover:bg-[#F8C95E]"
               >
                 🔊 Putar Cerita Owi
