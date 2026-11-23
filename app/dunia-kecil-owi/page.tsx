@@ -16,8 +16,8 @@ const activities = [
   {
     nomor: 1,
     icon: "📚",
-    title: "Kenali Buku dan Gambar",
-    desc: "Yuk, melihat gambar lucu dan mendengarkan namanya!",
+    title: "Belajar mengenal gambar",
+    desc: "Yuk, tekan gambar untuk mendengarkan namanya!",
     color: "#E2F3FF",
     audio: "langkah-1.wav",
   },
@@ -33,7 +33,7 @@ const activities = [
     nomor: 3,
     icon: "🏫",
     title: "Mengenal Perpustakaan",
-    desc: "Yuk, mengenal tempat yang penuh dengan buku!",
+    desc: "Yuk, masuk ke tempat yang penuh dengan buku!",
     color: "#E4F5DF",
     audio: "langkah-3.wav",
   },
@@ -43,7 +43,7 @@ const activities = [
     title: "Bermain Bersama Owi",
     desc: "Yuk, bermain dan temukan gambar yang benar!",
     color: "#F1E8FF",
-    audio: "langkah-4.wav",
+    audio: "4-langkah.wav",
   },
 ];
 
