@@ -206,7 +206,7 @@ className="mt-3 rounded-xl bg-[#FFF0C9] px-5 py-3 font-bold text-[#805B24] shado
                   </p>
                 ) : (
                   <p className="font-bold text-[#805B24]">
-                    Yuk, coba lagi! Cari gambar kucing, ya!
+                    Yuk, coba lagi! Cari gambar kucing ya!
                   </p>
                 )}
               </div>
