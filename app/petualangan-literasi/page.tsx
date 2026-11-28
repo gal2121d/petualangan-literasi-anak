@@ -4,6 +4,7 @@
 // ==================================================
 // BAGIAN 1: IMPORT
 // ==================================================
+import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import KartuMisi from "@/components/KartuMisi";
@@ -99,6 +100,15 @@ export default function PetualanganLiterasi() {
 
     window.speechSynthesis.speak(utterance);
   }
+
+  // ==================================================
+  // BAGIAN 3B: MENGHENTIKAN SUARA OWI SAAT PINDAH HALAMAN
+  // ==================================================
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+    };
+  }, []);
 
   return (
     // ==================================================
